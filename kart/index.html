@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gösterişli Kart (Müzikli & Modlu)</title>
+    <style>
+        /* ======================================================= */
+        /* 1. Normal (Aydınlık) Mod Stilleri */
+        /* ======================================================= */
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef1f5; /* Normal: Açık Gri Arka Plan */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            position: relative;
+            color: #333; /* Normal Metin Rengi */
+        }
+
+        .modern-card {
+            width: 320px;
+            background: linear-gradient(135deg, #f7f9fc, #e5e8ec); /* Normal: Parlak Gradyan */
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), /* Koyu dış gölge */
+                        0 0 15px rgba(255, 255, 255, 0.8) inset; /* Açık iç parlaklık */
+            overflow: hidden;
+            text-align: center;
+            padding: 25px 20px;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .card-name {
+            color: #cc0000; /* Normal: Kırmızı İsim */
+            /* ... Diğer stiller ... */
+        }
+        
+        .card-description {
+            color: #34495e; /* Normal: Koyu Metin */
+            /* ... Diğer stiller ... */
+        }
+        
+        /* ... Diğer Normal Mod Stilleri (card-photo, card-link, vb.) ... */
+
+
+        /* ======================================================= */
+        /* 2. Karanlık Mod Stilleri */
+        /* ======================================================= */
+
+        body.dark-mode {
+            background-color: #1a1a2e; /* Karanlık: Koyu Mavi Arka Plan */
+            color: #ecf0f1; /* Karanlık Metin Rengi */
+        }
+
+        body.dark-mode .modern-card {
+            background: linear-gradient(135deg, #2c3950, #161e27); /* Karanlık: Koyu Gradyan */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), /* Koyu dış gölgeyi koru */
+                        0 0 15px rgba(44, 57, 80, 0.5) inset; /* Koyu iç parlaklık */
+        }
+
+        body.dark-mode .card-name {
+            color: #ffb3b3; /* Karanlık: Daha Açık Kırmızı İsim */
+        }
+        
+        body.dark-mode .card-description {
+            color: #b0b8c4; /* Karanlık: Açık Gri Metin */
+        }
+        
+        body.dark-mode #music-control,
+        body.dark-mode #mode-toggle {
+            background-color: rgba(90, 150, 255, 0.8); /* Kontrol butonları için daha parlak renk */
+        }
+
+        /* ======================================================= */
+        /* 3. Ortak ve Kontrol Stilleri */
+        /* ======================================================= */
+        
+        /* ... Önceki tüm card-photo, card-name::after, card-link, vb. stilleri buraya eklenmeli ... */
+
+        .card-photo {
+            width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
+            border: 6px solid #ff4d4d; box-shadow: 0 0 15px rgba(255, 77, 77, 0.6); margin-bottom: 20px;
+        }
+        
+        .card-name::after { content: " ⭐"; font-size: 0.8em; vertical-align: top; }
+        
+        .card-link { /* ... Stiller ... */ }
+        .card-link:active { /* ... Stiller ... */ }
+
+        #music-control, #mode-toggle { /* İki butonun ortak stili */
+            position: absolute;
+            top: 20px;
+            z-index: 10;
+            background-color: rgba(74, 144, 226, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2em;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s;
+            outline: none;
+        }
+        
+        #music-control { right: 20px; } /* Müzik butonu sağda */
+        #mode-toggle { left: 20px; } /* Tema butonu solda */
+        
+        #music-control:hover, #mode-toggle:hover {
+            background-color: #357ABD;
+        }
+
+    </style>
+</head>
+<body>
+
+    <button id="music-control" onclick="toggleMusic()">🔇</button>
+
+    <button id="mode-toggle" onclick="toggleTheme()">🌓</button>
+
+    <audio id="background-music" loop autoplay>
+        <source src="ssstik.io_1760618416011.mp3" type="audio/mpeg">
+        Tarayıcınız audio etiketini desteklemiyor.
+    </audio>
+
+    <div class="modern-card">
+        <img src="images.jpg" alt="Kullanıcı Fotoğrafı" class="card-photo">
+        <h3 class="card-name">Armağan Ceylan</h3>
+        <p class="card-description">Sınıf: 615 11-G</p>
+        <a href="okul_bilgileri.html" class="card-link">Profil Detayları</a>
+    </div>
+
+    <script>
+        // =======================================================
+        // MÜZİK KONTROL KODU (Değişmedi)
+        // =======================================================
+        const music = document.getElementById('background-music');
+        const musicControlButton = document.getElementById('music-control');
+        let isPlaying = false; 
+
+        music.addEventListener('play', () => { isPlaying = true; musicControlButton.textContent = '🔊'; });
+        music.addEventListener('pause', () => { isPlaying = false; musicControlButton.textContent = '🔇'; });
+        
+        function toggleMusic() {
+            if (isPlaying) { music.pause(); } else { music.play(); }
+        }
+
+        // Sayfa yüklendiğinde otomatik oynatma denemesi
+        window.onload = function() {
+            // Müzik denemesi
+            const playPromise = music.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {});
+            }
+            
+            // Tema denemesi
+            loadTheme();
+        }
+        
+        // =======================================================
+        // KARANLIK/NORMAL MOD KONTROL KODU (YENİ)
+        // =======================================================
+        const body = document.body;
+        const modeToggleButton = document.getElementById('mode-toggle');
+
+        function toggleTheme() {
+            // body'deki dark-mode sınıfını aç/kapa
+            body.classList.toggle('dark-mode'); 
+            
+            // Mevcut durumu kontrol et
+            const isDarkMode = body.classList.contains('dark-mode');
+            
+            // Buton ikonunu ve tercihi güncelle
+            if (isDarkMode) {
+                modeToggleButton.textContent = '☀️'; // Karanlık mod açık, Güneş ikonu göster
+                localStorage.setItem('theme', 'dark');
+            } else {
+                modeToggleButton.textContent = '🌓'; // Aydınlık mod açık, Yarım ay ikonu göster
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                modeToggleButton.textContent = '☀️';
+            } else {
+                // Varsayılan ya da 'light'
+                body.classList.remove('dark-mode');
+                modeToggleButton.textContent = '🌓';
+            }
+        }
+    </script>
+
+</body>
+</html>
